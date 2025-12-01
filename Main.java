@@ -33,6 +33,7 @@ public class Main {
     }
 
     private static void testObjectMethods() {
+        System.out.println("\n--- Тестирование переопределенных методов Object ---");
         
         // 1. Тестирование FunctionPoint
         System.out.println("\n1. Тестирование FunctionPoint:");
@@ -101,11 +102,20 @@ public class Main {
         
         // 5. Тестирование разных реализаций
         System.out.println("\n5. Сравнение Array и LinkedList реализаций:");
-        System.out.println("arrayFunc1.equals(listFunc1): " + arrayFunc1.equals(listFunc1));
-        System.out.println("listFunc1.equals(arrayFunc1): " + listFunc1.equals(arrayFunc1));
-        
-        // 6. Тестирование незначительных изменений (задание 5)
-        System.out.println("\n6. Тестирование незначительных изменений (задание 5):");
+
+        // Создаем свежие объекты для корректного сравнения
+        ArrayTabulatedFunction freshArrayForCompare = new ArrayTabulatedFunction(points1);
+        LinkedListTabulatedFunction freshListForCompare = new LinkedListTabulatedFunction(points1);
+
+        System.out.println("Свежий Array (до изменений): " + freshArrayForCompare);
+        System.out.println("Свежий LinkedList (до изменений): " + freshListForCompare);
+        System.out.println("arrayFunc1.equals(listFunc1) после изменений: " + arrayFunc1.equals(listFunc1));
+        System.out.println("freshArray.equals(freshList) до изменений: " + freshArrayForCompare.equals(freshListForCompare));
+        System.out.println("hashCode свежего Array: " + freshArrayForCompare.hashCode());
+        System.out.println("hashCode свежего LinkedList: " + freshListForCompare.hashCode());
+
+        // 6. Тестирование незначительных изменений 
+        System.out.println("\n6. Тестирование незначительных изменений:");
         
         // Тест незначительного изменения координаты точки
         FunctionPoint originalPoint = new FunctionPoint(2.0, 3.0);
@@ -132,7 +142,16 @@ public class Main {
         System.out.println("hashCode исходной: " + originalArray.hashCode());
         System.out.println("hashCode измененной: " + changedArray.hashCode());
         System.out.println("Хэш-коды отличаются: " + (originalArray.hashCode() != changedArray.hashCode()));
-        
+         System.out.println("\n*Примечание: Хэш-коды точек могут совпадать при малых изменениях");
+        System.out.println("из-за особенностей преобразования double в int.*");
+
+        FunctionPoint p1 = new FunctionPoint(0.5, 0.5);
+        FunctionPoint p2 = new FunctionPoint(0.501, 0.501);
+        System.out.println("\nГарантированное изменение хэш-кода:");
+        System.out.println("Точка 1: " + p1 + ", hashCode: " + p1.hashCode());
+        System.out.println("Точка 2: " + p2 + ", hashCode: " + p2.hashCode());
+        System.out.println("Хэш-коды разные: " + (p1.hashCode() != p2.hashCode()));
+
         // Проверка согласованности equals и hashCode
         System.out.println("\nПроверка согласованности equals() и hashCode():");
         System.out.println("Если equals() == true, то hashCode() должны быть равны: " +

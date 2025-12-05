@@ -5,6 +5,7 @@ import java.io.Serializable;
 public class FunctionPoint implements Serializable {
     private double x;
     private double y;
+    private static final double EPS = Math.ulp(1.0);
     
     public FunctionPoint(double x, double y) {
         this.x = x;
@@ -51,7 +52,7 @@ public class FunctionPoint implements Serializable {
             return false;
         }
         FunctionPoint point = (FunctionPoint) o;
-        return Double.compare(point.x, x) == 0 && Double.compare(point.y, y) == 0;
+        return Math.abs(point.x - x) < EPS && Math.abs(point.y - y) < EPS;
     }
     
     @Override

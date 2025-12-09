@@ -247,10 +247,7 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable {
         if (o instanceof ArrayTabulatedFunction) {
             ArrayTabulatedFunction newArrayFunc = (ArrayTabulatedFunction) o;
             for (int i = 0; i < pointsCount; i++) {
-                if (!doubleEquals(points[i].getX(), newArrayFunc.points[i].getX())){
-                    return false;
-                }
-                if (!doubleEquals(points[i].getY(), newArrayFunc.points[i].getY())) {
+                if (!points[i].equals(newArrayFunc.points[i])){
                     return false;
                 }
             }
@@ -259,10 +256,7 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable {
             for (int i = 0; i < pointsCount; i++) {
                 FunctionPoint thisPoint = this.getPoint(i);
                 FunctionPoint newPoint = newFunc.getPoint(i);
-                if (!doubleEquals(thisPoint.getX(), newPoint.getX())){
-                    return false;
-                }
-                if (!doubleEquals(thisPoint.getY(), newPoint.getY())) {
+                if (!thisPoint.equals(newPoint)){
                     return false;
                 }
             }

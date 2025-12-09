@@ -417,12 +417,10 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
             FunctionNode thisNode = head.getNext();
             FunctionNode newNode = newList.head.getNext();
             while (thisNode != head && newNode != newList.head) {
-                if (!doubleEquals(thisNode.getPoint().getX(), newNode.getPoint().getX())){
+                if (!thisNode.getPoint().equals(newNode.getPoint())){
                     return false;
                 }
-                if (!doubleEquals(thisNode.getPoint().getY(), newNode.getPoint().getY())) {
-                    return false;
-                }
+                
                 thisNode = thisNode.getNext();
                 newNode = newNode.getNext();
             }
@@ -432,10 +430,7 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
             for (int i = 0; i < getPointsCount(); i++) {
                 FunctionPoint thisPoint = this.getPoint(i);
                 FunctionPoint newPoint = newFunc.getPoint(i);
-                if (!doubleEquals(thisPoint.getX(), newPoint.getX())){
-                    return false;
-                }
-                if (!doubleEquals(thisPoint.getY(), newPoint.getY())) {
+                if (!thisPoint.equals(newPoint)){
                     return false;
                 }
             }

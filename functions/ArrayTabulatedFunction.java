@@ -255,23 +255,13 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable{
             TabulatedFunction other = (TabulatedFunction) o;
             if (pointsCount != other.getPointsCount()) return false;
             
+             // ДЕЛЕГИРУЕМ сравнение каждой точки методу equals класса FunctionPoint
             for (int i = 0; i < pointsCount; i++) {
-                double x1 = this.getPointX(i);
-                double y1 = this.getPointY(i);
-                double x2, y2;
+                FunctionPoint thisPoint = this.getPoint(i);      // (x1, y1)
+                FunctionPoint otherPoint = other.getPoint(i);    // (x2, y2)
                 
-                if (o instanceof ArrayTabulatedFunction) {
-                    // Оптимизация
-                    ArrayTabulatedFunction otherArray = (ArrayTabulatedFunction) o;
-                    x2 = otherArray.points[i].get_x();
-                    y2 = otherArray.points[i].get_y();
-                } else {
-                    // Общий случай
-                    x2 = other.getPointX(i);
-                    y2 = other.getPointY(i);
-                }
-                
-                if (Math.abs(x1 - x2) > 1e-10 || Math.abs(y1 - y2) > 1e-10) {
+                // Вот здесь полное делегирование!
+                if (!thisPoint.equals(otherPoint)) {
                     return false;
                 }
             }
@@ -292,10 +282,10 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable{
 
         public ArrayTabulatedFunction clone() {
             FunctionPoint[] pointsCopy = new FunctionPoint[pointsCount];
-            for (int i = 0; i < pointsCount; i++) {
-                pointsCopy[i] = new FunctionPoint(points[i]);
-            }
-            return new ArrayTabulatedFunction(pointsCopy);
+        for (int i = 0; i < pointsCount; i++) {
+            pointsCopy[i] = new FunctionPoint(points[i]);
+        }
+        return new ArrayTabulatedFunction(pointsCopy);
         }
 
 

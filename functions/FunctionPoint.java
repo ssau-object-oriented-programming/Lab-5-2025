@@ -42,4 +42,35 @@ public class FunctionPoint implements Serializable {
         this.y = y;
     }
 
+    @Override
+    public String toString() {
+        return "(" + x + "; " + y + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (!(o instanceof FunctionPoint))
+            return false;
+        FunctionPoint that = (FunctionPoint) o;
+        return Double.compare(that.x, x) == 0 && Double.compare(that.y, y) == 0;
+    }
+
+    @Override
+    public int hashCode() {
+        long xBits = Double.doubleToLongBits(x);
+        long yBits = Double.doubleToLongBits(y);
+
+        int xHash = (int) (xBits & 0xFFFFFFFFL) ^ (int) (xBits >>> 32);
+        int yHash = (int) (yBits & 0xFFFFFFFFL) ^ (int) (yBits >>> 32);
+
+        return xHash ^ yHash;
+    }
+
+    @Override
+    public Object clone() {
+        return new FunctionPoint(this);
+    }
+
 }

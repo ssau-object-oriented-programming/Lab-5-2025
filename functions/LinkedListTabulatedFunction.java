@@ -323,4 +323,84 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Externali
         }
     }
 
+    @Override
+    public String toString() {
+        StringBuilder buffer = new StringBuilder("{");
+        FunctionNode current = head.next;
+        while (current != head) {
+            buffer.append(current.val.toString());
+            if (current.next != head) {
+                buffer.append(", ");
+            }
+            current = current.next;
+        }
+        buffer.append("}");
+        return buffer.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (!(o instanceof TabulatedFunction))
+            return false;
+
+        TabulatedFunction that = (TabulatedFunction) o;
+        if (this.count != that.getPointsCount())
+            return false;
+
+        if (o instanceof LinkedListTabulatedFunction) {
+            LinkedListTabulatedFunction thatList = (LinkedListTabulatedFunction) o;
+            FunctionNode node1 = this.head.next;
+            FunctionNode node2 = thatList.head.next;
+            while (node1 != this.head) {
+                if (!node1.val.equals(node2.val))
+                    return false;
+                node1 = node1.next;
+                node2 = node2.next;
+            }
+        } else {
+            FunctionNode current = head.next;
+            for (int i = 0; i < count; i++) {
+                if (!current.val.equals(that.getPoint(i)))
+                    return false;
+                current = current.next;
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 0;
+        FunctionNode current = head.next;
+        while (current != head) {
+            result ^= current.val.hashCode();
+            current = current.next;
+        }
+        result ^= count;
+        return result;
+    }
+
+    @Override
+    public Object clone() {
+        LinkedListTabulatedFunction copy = new LinkedListTabulatedFunction();
+        FunctionNode current = this.head.next;
+        while (current != this.head) {
+            FunctionPoint pointCopy = new FunctionPoint(current.val);
+
+            FunctionNode newNode = new FunctionNode(pointCopy);
+            FunctionNode last = copy.head.prev;
+
+            newNode.prev = last;
+            newNode.next = copy.head;
+            last.next = newNode;
+            copy.head.prev = newNode;
+
+            copy.count++;
+            current = current.next;
+        }
+        return copy;
+    }
+
 }

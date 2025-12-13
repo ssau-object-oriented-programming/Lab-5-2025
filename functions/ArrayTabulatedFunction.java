@@ -259,4 +259,66 @@ public class ArrayTabulatedFunction implements TabulatedFunction {
         pointCount++;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder buffer = new StringBuilder("{");
+        for (int i = 0; i < pointCount; i++) {
+            buffer.append(arrayOfPoints[i].toString());
+            if (i != pointCount - 1) {
+                buffer.append(", ");
+            }
+        }
+        buffer.append("}");
+        return buffer.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+
+        if (!(o instanceof TabulatedFunction))
+            return false;
+
+        TabulatedFunction that = (TabulatedFunction) o;
+        if (this.pointCount != that.getPointsCount())
+            return false;
+
+        if (o instanceof ArrayTabulatedFunction) {
+            ArrayTabulatedFunction thatArray = (ArrayTabulatedFunction) o;
+            for (int i = 0; i < pointCount; i++) {
+                if (!this.arrayOfPoints[i].equals(thatArray.arrayOfPoints[i])) {
+                    return false;
+                }
+            }
+        } else {
+            for (int i = 0; i < pointCount; i++) {
+                if (!this.arrayOfPoints[i].equals(that.getPoint(i))) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 0;
+        for (int i = 0; i < pointCount; i++) {
+            result ^= arrayOfPoints[i].hashCode();
+        }
+        result ^= pointCount;
+        return result;
+    }
+
+    @Override
+    public Object clone() {
+        FunctionPoint[] pointsCopy = new FunctionPoint[pointCount];
+        for (int i = 0; i < pointCount; i++) {
+            pointsCopy[i] = (FunctionPoint) arrayOfPoints[i].clone();
+        }
+        return new ArrayTabulatedFunction(pointsCopy);
+    }
+
 }

@@ -1,131 +1,82 @@
 import functions.*;
-import functions.basic.*;
-import java.io.*;
 
 public class Main {
     public static void main(String[] args) {
 
-        // 1. Тестирование аналитических функций и табулирования
-        System.out.println(" Тест аналитических функций и их табулирования ");
-        Function sin = new Sin();
-        Function cos = new Cos();
+        // Подготовка данных
+        double[] values = { 1.0, 2.0, 3.0, 4.0, 5.0 }; // y = x + 1 на интервале [0, 4]
 
-        TabulatedFunction tabSin = TabulatedFunctions.tabulate(sin, 0, Math.PI, 10);
-        TabulatedFunction tabCos = TabulatedFunctions.tabulate(cos, 0, Math.PI, 10);
+        // Создание объектов функций
+        ArrayTabulatedFunction fArray = new ArrayTabulatedFunction(0, 4, values);
+        LinkedListTabulatedFunction fList = new LinkedListTabulatedFunction(0, 4, values);
 
-        System.out.println("Сравнение значений:");
-        for (double x = 0; x <= Math.PI; x += 0.5) {
-            System.out.printf("x = %.2f | Sin: %.4f, TabSin: %.4f | Cos: %.4f, TabCos: %.4f%n",
-                    x, sin.getFunctionValue(x), tabSin.getFunctionValue(x),
-                    cos.getFunctionValue(x), tabCos.getFunctionValue(x));
+        // 1. Проверка метода toString()
+        System.out.println(" 1. Тест toString() ");
+        System.out.println("ArrayTabulatedFunction: " + fArray.toString());
+        System.out.println("LinkedListTabulatedFunction: " + fList.toString());
+
+        // 2. Проверка метода equals()
+        System.out.println("\n 2. Тест equals() ");
+
+        // Создаем копию для сравнения
+        ArrayTabulatedFunction fArraySame = new ArrayTabulatedFunction(0, 4, values);
+        // Создаем функцию с другими значениями
+        double[] valuesDiff = { 1.0, 2.0, 3.0, 4.0, 99.0 };
+        LinkedListTabulatedFunction fListDiff = new LinkedListTabulatedFunction(0, 4, valuesDiff);
+
+        System.out.println("Сравнение одинаковых объектов одного класса (Array vs Array): " +
+                fArray.equals(fArraySame)); // Ожидается true
+
+        System.out.println("Сравнение одинаковых объектов разных классов (Array vs List): " +
+                fArray.equals(fList)); // Ожидается true
+
+        System.out.println("Сравнение разных объектов (Array vs ListDiff): " +
+                fArray.equals(fListDiff)); // Ожидается false
+
+        // 3. Проверка метода hashCode()
+        System.out.println("\n 3. Тест hashCode() ");
+
+        System.out.println("Hash Array: " + fArray.hashCode());
+        System.out.println("Hash List:  " + fList.hashCode());
+        System.out.println("Согласованность (Hash Array == Hash List): " +
+                (fArray.hashCode() == fList.hashCode()));
+
+        // Изменение объекта и проверка изменения хэш-кода
+        System.out.println("Изменение координаты Y у точки с индексом 0 (на 0.001)");
+        fArraySame.setPointY(0, fArraySame.getPointY(0) + 0.001);
+
+        System.out.println("Исходный Hash:  " + fArray.hashCode());
+        System.out.println("Измененный Hash:" + fArraySame.hashCode());
+        System.out.println("Хэш-коды различаются: " + (fArray.hashCode() != fArraySame.hashCode()));
+
+        // 4. Проверка метода clone()
+        System.out.println("\n 4. Тест clone() ");
+
+        // Клонирование массива
+        TabulatedFunction fArrayClone = (TabulatedFunction) fArray.clone();
+        // Клонирование списка
+        TabulatedFunction fListClone = (TabulatedFunction) fList.clone();
+
+        System.out.println("Клон Array создан: " + fArrayClone.toString());
+        System.out.println("Клон List создан:  " + fListClone.toString());
+
+        // Проверка глубокого клонирования (изменяем оригинал, клон не должен меняться)
+        System.out.println("Изменяем оригинальные объекты");
+
+        // Меняем значение в оригиналах
+        fArray.setPointY(2, 100.0);
+        fList.setPointY(2, 100.0);
+
+        System.out.printf("Оригинал Array (index 2): %.1f | Клон Array (index 2): %.1f%n",
+                fArray.getPointY(2), fArrayClone.getPointY(2));
+
+        System.out.printf("Оригинал List  (index 2): %.1f | Клон List  (index 2): %.1f%n",
+                fList.getPointY(2), fListClone.getPointY(2));
+
+        if (fArray.getPointY(2) != fArrayClone.getPointY(2) && fList.getPointY(2) != fListClone.getPointY(2)) {
+            System.out.println(">> Клонирование является глубоким (изменение оригинала не затронуло клон).");
+        } else {
+            System.out.println(">> Ошибка: клонирование не глубокое!");
         }
-
-        // 2. Тестирование операций над функциями
-        System.out.println("\n Тест операций (Sin^2 + Cos^2) ");
-        Function sqSin = Functions.power(tabSin, 2);
-        Function sqCos = Functions.power(tabCos, 2);
-        Function sumSq = Functions.sum(sqSin, sqCos);
-
-        for (double x = 0; x <= Math.PI; x += 0.5) {
-            System.out.printf("x = %.2f: sin^2 + cos^2 = %.4f%n", x, sumSq.getFunctionValue(x));
-        }
-
-        // 3. Тестирование символьного ввода/вывода (Exp)
-        System.out.println("\n Тест символьного ввода/вывода (Exp) ");
-        Function exp = new Exp();
-        TabulatedFunction tabExp = TabulatedFunctions.tabulate(exp, 0, 10, 11);
-        File fileChar = new File("exp_char.txt");
-
-        // Запись в символьный поток
-        try (BufferedWriter out = new BufferedWriter(new FileWriter(fileChar))) {
-            TabulatedFunctions.writeTabulatedFunction(tabExp, out);
-            System.out.println("Функция записана в файл " + fileChar.getName());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Чтение из символьного потока
-        try (BufferedReader in = new BufferedReader(new FileReader(fileChar))) {
-            TabulatedFunction readExp = TabulatedFunctions.readTabulatedFunction(in);
-            System.out.println("Функция считана из файла. Сравнение значений:");
-
-            for (double x = 0; x <= 10; x += 2) {
-                System.out.printf("x = %.1f: Исходная = %.4f, Считанная = %.4f%n",
-                        x, tabExp.getFunctionValue(x), readExp.getFunctionValue(x));
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // 4. Тестирование байтового ввода/вывода (Log)
-        System.out.println("\n Тест байтового ввода/вывода (Log) ");
-        Function log = new Log(Math.E);
-        TabulatedFunction tabLog = TabulatedFunctions.tabulate(log, 0.1, 10, 11);
-        File fileByte = new File("log_byte.bin");
-
-        // Запись в байтовый поток
-        try (BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fileByte))) {
-            TabulatedFunctions.outputTabulatedFunction(tabLog, out);
-            System.out.println("Функция записана в файл " + fileByte.getName());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Чтение из байтового потока
-        try (BufferedInputStream in = new BufferedInputStream(new FileInputStream(fileByte))) {
-            TabulatedFunction readLog = TabulatedFunctions.inputTabulatedFunction(in);
-            System.out.println("Функция считана из файла. Сравнение значений:");
-
-            for (double x = 1; x <= 10; x += 2) {
-                System.out.printf("x = %.1f: Исходная = %.4f, Считанная = %.4f%n",
-                        x, tabLog.getFunctionValue(x), readLog.getFunctionValue(x));
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // 5. Тестирование сериализации (Externalizable)
-        System.out.println("\n Тест сериализации (Externalizable: Log(Exp(x))) ");
-
-        // Создаем сложную функцию
-        Function complexFunc = Functions.composition(new Log(Math.E), new Exp());
-
-        // Используем LinkedListTabulatedFunction, так как именно в нем реализован
-        // Externalizable
-        TabulatedFunction linkedListFunc = new LinkedListTabulatedFunction(0, 10, 11);
-
-        // Заполняем функцию значениями
-        for (int i = 0; i < linkedListFunc.getPointsCount(); i++) {
-            double x = linkedListFunc.getPointX(i);
-            linkedListFunc.setPointY(i, complexFunc.getFunctionValue(x));
-        }
-
-        File fileSer = new File("complex_ser.bin");
-
-        // Сериализация
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileSer))) {
-            out.writeObject(linkedListFunc);
-            System.out.println("Объект (Externalizable) сериализован в файл " + fileSer.getName());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        // Десериализация
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileSer))) {
-            TabulatedFunction deserializedFunc = (TabulatedFunction) in.readObject();
-            System.out.println("Объект десериализован. Проверка значений:");
-
-            for (double x = 0; x <= 10; x += 2) {
-                System.out.printf("x = %.1f: Значение = %.4f%n", x, deserializedFunc.getFunctionValue(x));
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-
-        // Удаление временных файлов
-        fileChar.deleteOnExit();
-        fileByte.deleteOnExit();
-        fileSer.deleteOnExit();
     }
-
 }

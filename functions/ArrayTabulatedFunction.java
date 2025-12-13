@@ -255,12 +255,11 @@ public class ArrayTabulatedFunction implements TabulatedFunction, Serializable{
             TabulatedFunction other = (TabulatedFunction) o;
             if (pointsCount != other.getPointsCount()) return false;
             
-             // ДЕЛЕГИРУЕМ сравнение каждой точки методу equals класса FunctionPoint
             for (int i = 0; i < pointsCount; i++) {
-                FunctionPoint thisPoint = this.getPoint(i);      // (x1, y1)
+                FunctionPoint thisPoint = this.points[i];      // (x1, y1)
                 FunctionPoint otherPoint = other.getPoint(i);    // (x2, y2)
                 
-                // Вот здесь полное делегирование!
+                // Делегируем сравнение методу equals класса FunctionPoint
                 if (!thisPoint.equals(otherPoint)) {
                     return false;
                 }

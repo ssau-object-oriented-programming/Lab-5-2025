@@ -2,7 +2,7 @@ package functions.meta;
 
 import functions.Function;
 
-public class Scale implements Function{
+public class Scale implements Function {
     /*
      * Создайте класс `Scale`, объекты которого описывают функции, полученные из
      * исходных функций путём масштабирования вдоль осей координат. Конструктор
@@ -25,7 +25,7 @@ public class Scale implements Function{
 
     @Override
     public double getLeftDomainBorder() {
-        return (fun.getLeftDomainBorder()*scaleX);
+        return (fun.getLeftDomainBorder() * scaleX);
     }
 
     @Override
@@ -35,7 +35,7 @@ public class Scale implements Function{
 
     @Override
     public double getFunctionValue(double x) {
-        return fun.getFunctionValue(x) * scaleY;
+        return fun.getFunctionValue(x / scaleX) * scaleY;
     }
-    
+
 }

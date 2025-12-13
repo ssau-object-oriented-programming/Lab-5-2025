@@ -2,20 +2,18 @@ package functions.basic;
 
 import functions.Function;
 
-public class TrigonometricFunction implements Function{
+public abstract class TrigonometricFunction implements Function {
 
     @Override
     public double getLeftDomainBorder() {
-        return -1;
+        return Double.NEGATIVE_INFINITY;
     }
 
     @Override
     public double getRightDomainBorder() {
-        return 1;
+        return Double.POSITIVE_INFINITY;
     }
 
-    @Override
-    public double getFunctionValue(double x); //у каждого cdjz
     /*
      * Создайте класс TrigonometricFunction, реализующий интерфейс Function и
      * описывающий методы получения границ области определения.
@@ -25,4 +23,5 @@ public class TrigonometricFunction implements Function{
      * получения значений следует воспользоваться методами Math.sin(), Math.cos() и
      * Math.tan().
      */
+
 }

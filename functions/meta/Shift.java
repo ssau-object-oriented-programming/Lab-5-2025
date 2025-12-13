@@ -2,7 +2,7 @@ package functions.meta;
 
 import functions.Function;
 
-public class Shift implements Function{
+public class Shift implements Function {
     /*
      * Аналогично, создайте класс `Shift`, объекты которого описывают функции,
      * полученные из исходных функций путём сдвига вдоль осей координат.
@@ -29,5 +29,7 @@ public class Shift implements Function{
 
     @Override
     public double getFunctionValue(double x) {
-        return fun.getFunctionValue(x) + shiftY;
+        return fun.getFunctionValue(x - shiftX) + shiftY;
+    }
+
 }

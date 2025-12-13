@@ -2,7 +2,7 @@ package functions.meta;
 
 import functions.Function;
 
-public class Composition implements Function{
+public class Composition implements Function {
     /*
      * Также создайте класс `Composition`, объекты которого описывают композицию
      * двух исходных функций. Конструктор класса должен получать ссылки на объекты
@@ -32,4 +32,6 @@ public class Composition implements Function{
     public double getFunctionValue(double x) {
         double x1 = fun2.getFunctionValue(x);
         return fun1.getFunctionValue(x1);
+    }
+
 }

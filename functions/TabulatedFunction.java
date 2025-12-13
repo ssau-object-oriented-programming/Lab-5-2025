@@ -1,6 +1,8 @@
 package functions;
 
-public interface TabulatedFunction extends Function{
+import java.io.Serializable;
+
+public interface TabulatedFunction extends Function, Serializable {
     /*
      * • public double getLeftDomainBorder() – возвращает значение левой границы
      * области определения функции;

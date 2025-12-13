@@ -21,21 +21,23 @@ public class ArrayTabulatedFunction implements TabulatedFunction {
      * инкапсуляцию.
      */
     public ArrayTabulatedFunction(FunctionPoint[] array) {
-        arrayOfPoints = new FunctionPoint[(array.length) * 2];
-        if (array.length < 2)
+        if (array.length < 2) {
             throw new IllegalArgumentException("Length must be more than 2");
-        FunctionPoint point = new FunctionPoint(array[0]);
-        arrayOfPoints[0] = point;
+        }
+        this.pointCount = array.length;
+        this.arrayOfPoints = new FunctionPoint[array.length]; // Размер точно под массив
+
+        // Копируем первую точку
+        this.arrayOfPoints[0] = new FunctionPoint(array[0]);
+
         for (int i = 1; i < array.length; i++) {
-            if((arrayOfPoints[i-1].getX()-arrayOfPoints[i].getX())>=EPSILON)
-                throw new IllegalArgumentException("Every x must be greather than the previous");
-            else {
-            point = new FunctionPoint(array[i]);
-            arrayOfPoints[i] = point;
+            // Проверка упорядоченности
+            if (array[i].getX() <= array[i - 1].getX()) {
+                throw new IllegalArgumentException("Points must be sorted by X");
             }
+            this.arrayOfPoints[i] = new FunctionPoint(array[i]);
         }
     }
-
 
     /*
      * IllegalArgumentException, если левая граница области определения больше или

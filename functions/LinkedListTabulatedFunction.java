@@ -11,28 +11,20 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
         
         private static final long serialVersionUID = 1L;
         
-        // ОСНОВНОЙ конструктор
         FunctionNode(FunctionPoint point) {
             this.point = point;
-        }
-        
-        // Копирующий конструктор для клонирования (не использовать с null!)
-        FunctionNode(FunctionNode other, boolean forCloning) {
-            this.point = other.point.clone();
-            this.prev = null;
-            this.next = null;
         }
     }
 
     private FunctionNode head; // Голова списка (не содержит данных)
-    private FunctionNode lastAccessedNode; // Для оптимизацииg
+    private FunctionNode lastAccessedNode; // Для оптимизации
+    private int lastAccessedIndex; // Для оптимизации - добавить это поле!
     private int pointsCount;
     
     private static final double EPSILON = 1e-10;
     
     private static final long serialVersionUID = 1L;
     
-    // Вспомогательные методы для сравнения
     private boolean equals(double a, double b) {
         return Math.abs(a - b) < EPSILON;
     }
@@ -42,12 +34,12 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
     }
 
     private void initializeList() {
-        head = new FunctionNode(null);  // ← Здесь передается null, поэтому нужен основной конструктор
+        head = new FunctionNode(null);
         head.prev = head;
         head.next = head;
         pointsCount = 0;
         lastAccessedNode = head;
-        lastAccessedIndex = -1;
+        lastAccessedIndex = -1; // Теперь эта переменная объявлена
     }
 
     public LinkedListTabulatedFunction(double leftX, double rightX, int pointsCount) {
@@ -186,11 +178,11 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
     }
 
     public double getLeftDomainBorder() {
-        return head.next.point.getX();  // первая реальная точка после головы
+        return head.next.point.getX();
     }
 
     public double getRightDomainBorder() {
-        return head.prev.point.getX();  // последняя реальная точка перед головой
+        return head.prev.point.getX();
     }
 
     public double getFunctionValue(double x) {
@@ -373,7 +365,6 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
         return hash;
     }
     
-
     @Override
     public LinkedListTabulatedFunction clone() {
         try {
@@ -405,7 +396,6 @@ public class LinkedListTabulatedFunction implements TabulatedFunction, Serializa
             
             return cloned;
         } catch (CloneNotSupportedException e) {
-            // Это не должно происходить, так как класс реализует Cloneable
             throw new AssertionError("Клонирование не поддерживается", e);
         }
     }

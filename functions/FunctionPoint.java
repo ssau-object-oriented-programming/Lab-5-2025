@@ -70,9 +70,9 @@ public class FunctionPoint implements Serializable, Externalizable, Cloneable {
         
         FunctionPoint other = (FunctionPoint) obj;
         
-        // Сравнение с учетом погрешности
-        return Math.abs(x - other.x) < EPSILON && 
-               Math.abs(y - other.y) < EPSILON;
+        // Используем Double.compare() для точного сравнения чисел с плавающей точкой
+        return Double.compare(x, other.x) == 0 &&
+            Double.compare(y, other.y) == 0;
     }
     
 
